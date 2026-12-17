@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>2D Raycasting</title>
+    <title>2D raycasting</title>
+    <link rel="stylesheet" href="css/demo-kit.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="pkg/p5.js"></script>
     <script src="src/scketch.js"></script>
     <script src="src/ray.js"></script>
@@ -12,5 +14,31 @@
     <script src="src/boundary.js"></script>
 </head>
 <body>
+<header class="dk-plate"><div class="dk-wrap">
+ <div class="dk-plate__top"><a class="dk-plate__owner" href="https://github.com/benedetto597">Edgar Benedetto’s portfolio</a><a class="dk-plate__source" href="https://github.com/benedetto597/Rendering_Raycasting">View source on GitHub</a></div>
+ <div class="dk-plate__grid"><div><h1 class="dk-plate__name">2D raycasting</h1><p class="dk-plate__summary">Casts rays from a moving light source against random walls; the right half renders what the rays hit as a pseudo-3D view, the same trick early 3D games used.</p></div>
+ <dl class="dk-plate__specs"><dt>Stack</dt><dd class="dk-chips"><span class="dk-chip">JavaScript</span><span class="dk-chip">p5.js</span></dd><dt>Controls</dt><dd>Arrow keys move and turn; the slider sets the field of view</dd><dt>Source</dt><dd><a href="https://github.com/benedetto597/Rendering_Raycasting">benedetto597/Rendering_Raycasting</a></dd></dl></div>
+</div></header>
+
+<main class="dk-wrap">
+  <section class="dk-section" aria-label="Raycasting simulation">
+    <div class="dk-panel stage" id="stage"></div>
+    <div class="dk-panel controls">
+      <div class="dk-field fov-field">
+        <div class="fov-field__head">
+          <label for="fov-slider">Field of view</label>
+          <output id="fov-value" class="dk-num" for="fov-slider">45°</output>
+        </div>
+        <div id="fov-control"></div>
+      </div>
+      <div class="key-legend dk-muted" aria-label="Keyboard controls">
+        <span class="key-legend__group"><kbd>↑</kbd><kbd>↓</kbd> move</span>
+        <span class="key-legend__group"><kbd>←</kbd><kbd>→</kbd> turn</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dk-footer"><div class="dk-wrap">Built by <a href="https://github.com/benedetto597">Edgar Benedetto</a> with p5.js.</div></footer>
 </body>
 </html>

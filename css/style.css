@@ -1,0 +1,122 @@
+:root {
+  --accent: #A65C08;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #E7B95A;
+  }
+}
+
+.stage {
+  padding: 16px;
+}
+
+#stage canvas {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  border-radius: 6px;
+}
+
+.controls {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.fov-field {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.fov-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fov-field__head label {
+  color: var(--graphite);
+  font-size: 0.875rem;
+}
+
+.fov-field__head output {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#fov-control {
+  display: flex;
+  align-items: center;
+}
+
+.dk-field input[type="range"] {
+  accent-color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 32px;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.dk-field input[type="range"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dk-field input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.key-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  font-size: 0.875rem;
+}
+
+.key-legend__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.key-legend kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 6px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .stage {
+    padding: 12px;
+  }
+
+  .controls {
+    padding: 16px;
+  }
+}

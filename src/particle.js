@@ -1,7 +1,7 @@
 class Particle {
     constructor() {
         this.fov = 45; // Field of view
-        this.pos = createVector(width/2, height/2);
+        this.pos = createVector(sceneW / 2, sceneH / 2);
         this.rays = [];
         this.heading = 0;  
         // Hacer que la particula solo vea hacia enfrente
@@ -62,7 +62,8 @@ class Particle {
                 }
             }
             if(closest){
-                stroke(255, 100);
+                stroke(231, 185, 90, 90);
+                strokeWeight(1);
                 line(this.pos.x, this.pos.y, closest.x, closest.y);
             }
             scene[i] = record;
@@ -71,7 +72,8 @@ class Particle {
     }
 
     show(){
-        fill(255);
+        noStroke();
+        fill('#E7B95A');
         ellipse(this.pos.x, this.pos.y, 4);
         for(let ray of this.rays){
             ray.show();

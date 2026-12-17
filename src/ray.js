@@ -16,7 +16,8 @@ class Ray {
     }
 
     show(){
-        stroke(255);
+        stroke(231, 185, 90, 90);
+        strokeWeight(1);
         push();
         translate(this.position.x, this.position.y);
         line(0, 0, this.direction.x * 10, this.direction.y * 10);

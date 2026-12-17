@@ -11,7 +11,7 @@ const sceneH = 400;
 let sliderFOV;
 
 function setup(){
-    createCanvas(800, 400);
+    createCanvas(800, 400).parent('stage');
 
     for (let i = 0; i < 5; i++) {
         let x1 = random(sceneW);
@@ -29,12 +29,34 @@ function setup(){
 
     particle = new Particle();
     sliderFOV = createSlider(0, 360, 45);
-    sliderFOV.input(changeFOV)
+    sliderFOV.parent('fov-control');
+    sliderFOV.id('fov-slider');
+    sliderFOV.input(changeFOV);
+    updateFOVLabel(sliderFOV.value());
+}
+
+function updateFOVLabel(fov){
+    const output = document.getElementById('fov-value');
+    if (output) {
+        output.textContent = `${fov}°`;
+    }
 }
 
 function changeFOV(){
     const fov = sliderFOV.value();
     particle.updateFOV(fov);
+    updateFOVLabel(fov);
+}
+
+function keyPressed(){
+    if (
+        keyCode === UP_ARROW ||
+        keyCode === DOWN_ARROW ||
+        keyCode === LEFT_ARROW ||
+        keyCode === RIGHT_ARROW
+    ) {
+        return false;
+    }
 }
 
 function draw(){
@@ -50,7 +72,7 @@ function draw(){
         particle.move(-1);
     }
 
-    background(0);
+    background('#0E1520');
     for (let wall of walls) {
         wall.show();
     } 
@@ -77,7 +99,8 @@ function draw(){
         const wSq = sceneW * sceneW;  
         const b = map(sq, 0, wSq, 255, 0); 
         const h = map(scene[i], 0, sceneW, sceneH, 0);
-        fill(b);
+        const t = constrain(b / 255, 0, 1);
+        fill(lerp(14, 231, t), lerp(21, 185, t), lerp(32, 90, t));
         rectMode(CENTER);
         rect(i*w + w/2, sceneH/2, w+1, h);
     }

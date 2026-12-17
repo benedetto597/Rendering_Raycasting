@@ -4,7 +4,8 @@ class Boundary {
         this.b = createVector(x2, y2);
     }
     show(){
-        stroke(255);
+        stroke('#8FA3BF');
+        strokeWeight(1);
         line(this.a.x, this.a.y, this.b.x, this.b.y);
     }
 }
