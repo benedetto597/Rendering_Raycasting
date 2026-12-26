@@ -16,9 +16,10 @@ const raycastJs = (() => {
         return null;
     }
 
-    // Distance projected onto the viewing direction.
+    // Distance from the hit to the viewer's plane. Math.abs keeps it positive for rays
+    // behind the heading; a negative one would make the farthest wall look nearest.
     function correctFisheye(distance, rayAngle, heading) {
-        return distance * Math.cos(rayAngle - heading);
+        return distance * Math.abs(Math.cos(rayAngle - heading));
     }
 
     // walls: [x1,y1,x2,y2, ...]; angles: radians. Returns [distance, hitX, hitY] per ray,

@@ -26,7 +26,7 @@ This project supersedes the archived [2D_Raycasting](https://github.com/benedett
 - **Side-by-side 2D/3D viewport:** An 800×400 canvas split into a 400×400 top-down 2D map (left) and a 400×400 first-person pseudo-3D projection (right).
 - **Procedural wall generation:** Spawns 5 randomized interior line-segment walls enclosed by 4 outer arena boundaries on every page load.
 - **Analytical ray–segment intersection:** Casts rays against every boundary using parametric line-intersection equations and retains the nearest hit per ray.
-- **Fisheye distortion correction:** Projects Euclidean hit distances onto the camera heading axis (`distance * cos(rayAngle - heading)`) to keep flat walls straight; holding down the mouse button temporarily disables the correction for visual comparison.
+- **Fisheye distortion correction:** Projects Euclidean hit distances onto the camera heading axis (`distance * |cos(rayAngle - heading)|`) to keep flat walls straight; holding down the mouse button temporarily disables the correction for visual comparison.
 - **Distance-based shading and scaling:** Maps squared distance inversely to grayscale brightness (`255` to `0`) and maps linear distance inversely to wall slice height (`400` down to `0`).
 - **Interactive controls:** Real-time keyboard rotation and forward/backward movement, plus an on-screen slider to adjust the Field of View from `0°` to `360°`.
 - **Rust in the browser, optional:** the ray math runs as WebAssembly and falls back to JavaScript if the module cannot load.
@@ -81,7 +81,7 @@ cd rust && cargo test       # Rust
 
 ## Performance
 
-Measured with `scripts/measure.py`: Chromium 159 headless on one Windows 11 machine that was also running other work, 5 interleaved rounds, same walls for every variant. Median of the rounds, with the range in brackets.
+Measured with `scripts/measure.py`: Chromium 159 headless on one Windows 11 machine that was also running other work, 5 interleaved rounds, same walls for every variant. Median of the rounds, with the range in brackets. Taken at `ab38ed2`: since then, rays behind the heading stop at the nearest wall, so a new run at 360° draws shorter rays and gives other numbers.
 
 | Whole frame (ms) | FOV 45° (68 rays) | FOV 360° (540 rays) |
 |---|---|---|
@@ -161,7 +161,6 @@ Rendering_Raycasting/
 ## Roadmap
 
 - Add collision detection so the viewer cannot walk through walls.
-- Skip rays behind the heading: with a field of view above 90° they get a negative corrected distance and pick the farthest wall.
 - Symmetrize the FOV ray sweep (`-fov / 2` to `+fov / 2`) and add configurable ray density for sharper 3D columns.
 - Switch to a 2D grid map with DDA traversal, wall textures, and distinct floor/ceiling shading.
 
