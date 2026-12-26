@@ -9,9 +9,10 @@ impl From<(f64, f64)> for Point {
     }
 }
 
-/// Distance projected onto the viewing direction.
+/// Distance from the hit to the viewer's plane. `abs` keeps it positive for rays
+/// behind the heading; a negative one would make the farthest wall look nearest.
 pub fn correct_fisheye(distance: f64, ray_angle: f64, heading: f64) -> f64 {
-    distance * (ray_angle - heading).cos()
+    distance * (ray_angle - heading).cos().abs()
 }
 
 /// `walls` is [x1, y1, x2, y2, ...]; angles are radians. Writes [distance, hit x, hit y]

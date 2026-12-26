@@ -5,4 +5,5 @@ sixty_degrees_right,100,60,0,50
 sixty_degrees_left,100,-60,0,50
 relative_to_heading,100,90,90,100
 heading_past_a_full_turn,100,390,30,100
-behind_heading_is_negative,100,180,0,-100
+behind_heading_stays_positive,100,180,0,100
+behind_and_to_the_side,100,120,0,50
