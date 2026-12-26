@@ -35,7 +35,7 @@ Each frame in p5.js's `draw()` loop reads keyboard state, updates the `Particle`
 
 ```mermaid
 flowchart LR
-    Input["Keyboard and FOV Slider<br/>(Arrow keys, range input)"] --> Sketch["Main Loop<br/>(src/scketch.js)"]
+    Input["Keyboard and FOV Slider<br/>(Arrow keys, range input)"] --> Sketch["Main Loop<br/>(src/sketch.js)"]
     Sketch --> Particle["Particle Observer<br/>(src/particle.js)"]
     Particle --> Rays["Ray Fan<br/>(src/ray.js)"]
     Walls["Boundary Segments<br/>(src/boundary.js)"] --> Intersect["Parametric Intersection<br/>(Ray.cast)"]
@@ -50,7 +50,7 @@ flowchart LR
 | File / Class | Responsibility |
 |---|---|
 | `index.html` | Loads bundled `p5.js` and the four sketch/entity scripts in order. |
-| `src/scketch.js` | Initializes the 800×400 canvas, randomized `Boundary` walls, `Particle`, and FOV slider; drives the `draw()` loop, input handling, and 3D slice projection. |
+| `src/sketch.js` | Initializes the 800×400 canvas, randomized `Boundary` walls, `Particle`, and FOV slider; drives the `draw()` loop, input handling, and 3D slice projection. |
 | `src/particle.js` (`Particle`) | Holds viewer position, heading, and FOV; rotates/moves the viewer, casts rays via `look(walls)`, applies cosine fisheye correction, and returns the scene distance array. |
 | `src/ray.js` (`Ray`) | Represents a directed ray from the viewer position and computes parametric ray–segment intersections (`cast(boundary)`). |
 | `src/boundary.js` (`Boundary`) | Stores a 2D wall segment between vectors `a` and `b` and draws it on the 2D viewport. |
@@ -107,7 +107,7 @@ python3 -m http.server 8000     # Windows: py -m http.server 8000
 Rendering_Raycasting/
 ├── index.html          # Entry point loading p5.js and engine scripts
 ├── src/
-│   ├── scketch.js      # p5.js setup/draw loop, controls, and 3D slice renderer
+│   ├── sketch.js      # p5.js setup/draw loop, controls, and 3D slice renderer
 │   ├── particle.js     # Viewer state, movement, FOV, and ray-casting pass
 │   ├── ray.js          # Parametric 2D ray–line-segment intersection
 │   └── boundary.js     # 2D wall segment primitive
