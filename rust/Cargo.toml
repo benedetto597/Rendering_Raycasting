@@ -1,0 +1,17 @@
+[package]
+name = "raycast"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88" # for slice::as_chunks
+license = "MIT"
+publish = false
+
+[lib]
+# cdylib: the .wasm the browser loads. rlib: what `cargo test` links against.
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+lto = true
+panic = "abort"
+strip = true
+codegen-units = 1

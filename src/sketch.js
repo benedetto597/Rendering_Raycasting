@@ -2,6 +2,10 @@ let walls = [];
 let ray; 
 let particle; 
 
+// JavaScript until the WebAssembly engine loads, and for good if it never does.
+// Open the page with ?engine=js to stay on JavaScript.
+let engine = raycastJs;
+
 // Mover la particula automaticamente
 let xoff = 0;
 let yoff = 10000; 
@@ -26,6 +30,12 @@ function setup(){
     walls.push(new Boundary(sceneW, 0, sceneW, sceneH));
     walls.push(new Boundary(sceneW, sceneH, 0, sceneH));
     walls.push(new Boundary(0, sceneH, 0, 0));
+
+    if (new URLSearchParams(location.search).get('engine') !== 'js') {
+        raycastWasm.load('wasm/raycast.wasm')
+            .then(wasm => { engine = wasm; })
+            .catch(error => console.warn('WebAssembly unavailable, using JavaScript:', error.message));
+    }
 
     particle = new Particle();
     sliderFOV = createSlider(0, 360, 45);
@@ -89,7 +99,7 @@ function draw(){
     // yoff += 0.01;
 
     // Almacenar la distancia de todos los rayos
-    const scene = particle.look(walls);
+    const scene = particle.look(walls, engine);
     const w = sceneW/scene.length;
     push();
     translate(sceneW, 0);
