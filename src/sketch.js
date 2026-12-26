@@ -89,7 +89,7 @@ function draw(){
     // yoff += 0.01;
 
     // Almacenar la distancia de todos los rayos
-    const scene = particle.look(walls);
+    const scene = particle.look(walls, raycastJs);
     const w = sceneW/scene.length;
     push();
     translate(sceneW, 0);

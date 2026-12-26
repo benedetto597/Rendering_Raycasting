@@ -1,0 +1,16 @@
+# Shared by tests/raycast.test.js and rust/tests/intersect.rs. Ray (px,py)+(dx,dy) against wall (x1,y1)-(x2,y2).
+# name,px,py,dx,dy,x1,y1,x2,y2,hit_x,hit_y   (none = no hit)
+perpendicular_hit,0,0,1,0,10,-5,10,5,10,0
+non_unit_direction,0,0,2,0,10,-5,10,5,10,0
+diagonal_hit,0,0,1,1,0,10,10,0,5,5
+reversed_segment,0,0,1,0,10,5,10,-5,10,0
+offset_origin,100,200,0,-1,50,150,150,150,100,150
+just_inside_endpoint,0,0,1,0,10,-0.001,10,5,10,0
+parallel,0,0,1,0,0,5,10,5,none,none
+collinear,0,0,1,0,5,0,10,0,none,none
+wall_behind_ray,0,0,1,0,-10,-5,-10,5,none,none
+origin_on_wall,10,0,1,0,10,-5,10,5,none,none
+beyond_segment,0,0,1,0,10,1,10,5,none,none
+start_endpoint_excluded,0,0,1,0,10,0,10,5,none,none
+end_endpoint_excluded,0,0,1,0,10,-5,10,0,none,none
+zero_length_wall,0,0,1,0,10,0,10,0,none,none

@@ -1,0 +1,9 @@
+# One ray against several walls. walls = "x1 y1 x2 y2" separated by ";". correct = fisheye correction on (1) or off (0).
+# name,px,py,ray_deg,heading_deg,correct,walls,distance,hit_x,hit_y   (inf,none,none = no hit)
+keeps_the_nearest,0,0,0,0,1,20 -5 20 5;10 -5 10 5,10,10,0
+wall_order_is_irrelevant,0,0,0,0,1,10 -5 10 5;20 -5 20 5,10,10,0
+nothing_in_the_way,0,0,0,0,1,-10 -5 -10 5,inf,none,none
+no_walls,0,0,0,0,1,,inf,none,none
+flat_wall_stays_flat,0,0,45,0,1,10 -50 10 50,10,10,10
+uncorrected_distance,0,0,45,0,0,10 -50 10 50,14.142135623730951,10,10
+behind_heading_picks_farthest,0,0,180,0,1,-10 -5 -10 5;-20 -5 -20 5,-20,-20,0
