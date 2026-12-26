@@ -24,14 +24,15 @@ pub fn cast_rays(
     correct: bool,
     out: &mut [f64],
 ) {
-    for (&angle, slot) in angles.iter().zip(out.chunks_exact_mut(3)) {
+    // as_chunks splits a slice into fixed-size arrays (plus a remainder we ignore).
+    for (&angle, slot) in angles.iter().zip(out.as_chunks_mut::<3>().0) {
         let dir = Point::from((angle.cos(), angle.sin()));
         let mut record = f64::INFINITY;
         let mut nearest = Point::from((0.0, 0.0));
 
-        for wall in walls.chunks_exact(4) {
-            let a = Point::from((wall[0], wall[1]));
-            let b = Point::from((wall[2], wall[3]));
+        for &[x1, y1, x2, y2] in walls.as_chunks::<4>().0 {
+            let a = Point::from((x1, y1));
+            let b = Point::from((x2, y2));
             // `let ... else`: unwrap the Option or skip to the next wall.
             let Some(hit) = intersect(origin, dir, a, b) else {
                 continue;
@@ -46,6 +47,6 @@ pub fn cast_rays(
                 nearest = hit;
             }
         }
-        slot.copy_from_slice(&[record, nearest.x, nearest.y]);
+        *slot = [record, nearest.x, nearest.y];
     }
 }
